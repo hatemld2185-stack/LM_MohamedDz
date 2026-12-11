@@ -1,0 +1,577 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#030817">
+<title>MohamedDz | Cyber Academy</title>
+<style>
+:root{
+--bg:#030817;
+--panel:#08152b;
+--panel2:#0d2040;
+--blue:#168bff;
+--cyan:#55c5ff;
+--white:#edf7ff;
+--muted:#9bb3ce;
+--line:#174879;
+--glow:#168bff55;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+font-family:Arial,Tahoma,sans-serif;
+background:var(--bg);color:var(--white);
+line-height:1.8;overflow-x:hidden
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.bg-grid{
+position:fixed;inset:0;z-index:-2;
+background-image:
+linear-gradient(#168bff0c 1px,transparent 1px),
+linear-gradient(90deg,#168bff0c 1px,transparent 1px);
+background-size:40px 40px
+}
+.glow{
+position:fixed;width:400px;height:400px;
+border-radius:50%;filter:blur(130px);
+opacity:.18;z-index:-1;background:#087cff;
+top:10%;left:-160px
+}
+header{
+position:sticky;top:0;z-index:20;
+background:#030817ed;backdrop-filter:blur(15px);
+border-bottom:1px solid var(--line)
+}
+nav{
+max-width:1200px;margin:auto;padding:13px 22px;
+display:flex;align-items:center;
+justify-content:space-between;gap:15px
+}
+.logo{font-size:23px;font-weight:900;color:var(--blue)}
+.logo span{color:white}
+.navlinks{display:flex;gap:18px;align-items:center}
+.navlinks a{font-size:13px;color:var(--muted)}
+.navlinks a:hover{color:var(--cyan)}
+.lang{
+background:var(--panel2);border:1px solid var(--line);
+color:var(--cyan);padding:8px 13px;border-radius:10px
+}
+.hero{
+max-width:1200px;margin:auto;
+padding:85px 22px 65px;
+display:grid;grid-template-columns:1.1fr .9fr;
+gap:35px;align-items:center;min-height:620px
+}
+.tag{
+display:inline-block;border:1px solid #168bff66;
+color:var(--cyan);background:#168bff13;
+border-radius:30px;padding:5px 14px;
+font-size:12px;margin-bottom:18px
+}
+h1{font-size:clamp(38px,6vw,65px);line-height:1.25;margin-bottom:20px}
+h1 span{color:var(--blue);text-shadow:0 0 20px #168bff77}
+.hero p{color:var(--muted);max-width:600px;margin-bottom:25px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+display:inline-flex;align-items:center;justify-content:center;
+gap:9px;padding:12px 21px;border-radius:11px;
+font-weight:bold;border:1px solid var(--blue);transition:.25s
+}
+.btn.primary{
+background:linear-gradient(120deg,#0754bd,#168bff);
+color:white
+}
+.btn.secondary{color:var(--cyan);background:#07152a}
+.btn:hover{transform:translateY(-4px);box-shadow:0 0 25px #168bff55}
+.telegram-icon{width:19px;height:19px;display:inline-block;vertical-align:middle}
+.terminal{
+background:#010715;border:1px solid #168bff99;
+border-radius:20px;overflow:hidden;
+box-shadow:0 20px 70px #000,0 0 35px #168bff20
+}
+.term-top{
+padding:13px 17px;background:#0a1930;
+border-bottom:1px solid var(--line);
+display:flex;gap:7px;align-items:center
+}
+.dot{width:10px;height:10px;border-radius:50%;background:#ff5f57}
+.dot:nth-child(2){background:#ffbd2e}
+.dot:nth-child(3){background:#168bff}
+.terminal-title{
+margin-right:auto;color:var(--cyan);
+font-family:monospace;font-size:11px;letter-spacing:1px
+}
+.kali-art{
+position:relative;min-height:285px;
+display:flex;flex-direction:column;
+justify-content:center;align-items:center;
+overflow:hidden;
+background:radial-gradient(circle,#102c55 0%,#06152c 48%,#010715 85%)
+}
+.kali-art:before,.kali-art:after{
+content:"";position:absolute;width:225px;height:225px;
+border:1px solid #168bff55;border-radius:50%;
+animation:spin 18s linear infinite
+}
+.kali-art:after{
+width:180px;height:180px;border-style:dashed;
+animation:spin 25s linear infinite reverse
+}
+.kali-dragon{
+position:relative;z-index:2;width:175px;height:175px;
+object-fit:contain;
+filter:drop-shadow(0 0 14px #168bff)
+drop-shadow(0 0 25px #168bff66);
+animation:float 4s ease-in-out infinite
+}
+.kali-name{
+z-index:2;margin-top:8px;color:#8fcaff;
+font-family:monospace;font-size:18px;
+font-weight:bold;letter-spacing:4px;
+text-shadow:0 0 15px #168bff
+}
+.kali-status{
+z-index:2;font-size:10px;color:#8fcaff;
+letter-spacing:2px;margin-top:4px
+}
+.term-body{
+padding:20px;font-family:monospace;
+font-size:12px;direction:ltr;color:#8fcaff
+}
+.term-body p{margin:7px 0}
+.term-body .blue{color:#35aaff}
+.term-body .dim{color:#6583a5}
+.cursor{animation:blink .8s infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:0}}
+.stats{
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:14px;max-width:1100px;margin:0 auto 35px;padding:0 22px
+}
+.stat,.card,.tool,.course-step,.price-card,.os-card{
+background:linear-gradient(145deg,#0c1d39,#050c1d);
+border:1px solid var(--line);border-radius:16px;
+padding:21px;transition:.25s
+}
+.stat{text-align:center}
+.stat strong{display:block;font-size:27px;color:var(--blue)}
+.stat span{font-size:12px;color:var(--muted)}
+.section{max-width:1200px;margin:auto;padding:75px 22px}
+.section-head{text-align:center;margin-bottom:35px}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:2px}
+.section-head h2{font-size:clamp(27px,4vw,42px);margin:8px 0}
+.section-head p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card:hover,.tool:hover,.price-card:hover,.os-card:hover{
+transform:translateY(-6px);border-color:var(--blue);
+box-shadow:0 0 25px #168bff30
+}
+.card-icon{font-size:29px;margin-bottom:10px}
+.card h3,.tool h3{font-size:18px;margin-bottom:8px}
+.card p,.tool p{font-size:13px;color:var(--muted)}
+.chip{
+display:inline-block;margin:12px 5px 0 0;padding:3px 9px;
+border-radius:20px;background:#102c50;color:#8fcaff;font-size:11px
+}
+.tool{display:flex;flex-direction:column;gap:10px}
+.tool-price{
+display:flex;justify-content:space-between;
+align-items:center;border-top:1px solid var(--line);
+padding-top:12px;margin-top:auto
+}
+.tool-price small{font-size:11px;color:var(--muted)}
+.tool-price strong{font-size:20px;color:var(--cyan)}
+.tool-order{
+display:flex;justify-content:space-between;align-items:center;
+padding:9px 12px;background:#0b2850;
+border:1px solid #176ac0;border-radius:10px;
+color:#c8e8ff;font-size:12px
+}
+.tool-order:hover{background:#104078}
+.os-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.os-card{
+position:relative;overflow:hidden;padding:25px;
+background:radial-gradient(circle at top right,#10325e,#071126 70%);
+border:1px solid #1765ad;display:flex;
+flex-direction:column;gap:15px
+}
+.os-card:before{
+content:"";position:absolute;width:180px;height:180px;
+border-radius:50%;border:1px solid #168bff30;
+top:-90px;left:-65px
+}
+.os-image{
+height:185px;display:grid;place-items:center;
+background:radial-gradient(circle,#123c70,#061329 70%);
+border:1px solid #1a5a99;border-radius:15px;
+overflow:hidden
+}
+.os-image img{
+width:145px;height:145px;object-fit:contain;
+filter:drop-shadow(0 0 17px #168bff77)
+}
+.os-name{font-size:27px;font-weight:900;color:#65bdff}
+.os-description{color:var(--muted);font-size:13px}
+.os-price{
+font-size:38px;font-weight:900;color:var(--cyan);
+text-shadow:0 0 18px #168bff55
+}
+.os-list{list-style:none;color:#c0d8f0;font-size:13px}
+.os-list li{padding:5px 0}
+.os-list li:before{content:"✦";color:var(--blue);margin-left:9px}
+.os-card .btn{width:100%;position:relative}
+.programming{
+border:1px solid var(--blue);
+background:radial-gradient(circle at top right,#12345e,#050c1d 70%);
+border-radius:23px;padding:30px;
+box-shadow:0 0 35px #168bff20
+}
+.program-head{
+display:flex;justify-content:space-between;
+gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:25px
+}
+.program-price{font-size:39px;font-weight:900;color:var(--cyan)}
+.program-price small{display:block;font-size:12px;color:var(--muted);font-weight:normal}
+.roadmap{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.course-step{display:flex;gap:13px;align-items:flex-start;padding:16px}
+.number{
+flex-shrink:0;width:35px;height:35px;border-radius:10px;
+background:#10345c;color:var(--cyan);
+display:grid;place-items:center;font-weight:bold
+}
+.course-step p{color:var(--muted);font-size:12px}
+.course-step h3{font-size:15px}
+.price-card{display:flex;flex-direction:column;gap:12px}
+.price-card .amount{font-size:29px;color:var(--cyan);font-weight:900}
+.price-card ul{list-style:none;color:var(--muted);font-size:13px}
+.price-card li{padding:5px 0}
+.price-card li:before{content:"✓";color:var(--blue);margin-left:8px}
+.price-card .btn{margin-top:auto;text-align:center}
+.featured{border-color:var(--blue);box-shadow:0 0 25px #168bff25}
+.notice{
+padding:17px;border:1px solid #1765ad;
+background:#081b35;border-radius:13px;
+color:#b9d9f7;font-size:13px;margin-top:25px
+}
+.faq{max-width:850px;margin:auto}
+details{
+background:var(--panel);border:1px solid var(--line);
+padding:16px;border-radius:12px;margin:10px 0
+}
+summary{cursor:pointer;font-weight:bold}
+details p{color:var(--muted);padding-top:10px;font-size:13px}
+.cta{
+text-align:center;padding:55px 20px;
+border:1px solid #176ac0;
+background:linear-gradient(120deg,#07152c,#102c50);
+border-radius:23px
+}
+.cta h2{font-size:30px;margin-bottom:10px}
+.cta p{color:var(--muted);margin-bottom:20px}
+footer{
+border-top:1px solid var(--line);padding:28px 20px;
+text-align:center;color:var(--muted);font-size:12px
+}
+footer strong{color:var(--cyan)}
+@media(max-width:850px){
+.hero{grid-template-columns:1fr;padding-top:55px}
+.grid{grid-template-columns:repeat(2,1fr)}
+.navlinks{display:none}
+}
+@media(max-width:600px){
+.grid,.roadmap,.stats,.os-grid{grid-template-columns:1fr}
+.section{padding:55px 15px}
+.hero{padding:50px 17px}
+.programming{padding:18px}
+.program-head{display:block}
+.program-price{margin-top:12px}
+}
+@media(max-width:390px){
+.grid,.roadmap,.stats,.os-grid{grid-template-columns:1fr}
+.actions .btn{width:100%;text-align:center}
+}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div><div class="glow"></div>
+
+<header>
+<nav>
+<a class="logo" href="#">Mohamed<span>Dz.</span></a>
+<div class="navlinks">
+<a href="#courses" data-ar="الدروس" data-en="Courses">الدروس</a>
+<a href="#systems" data-ar="أنظمة Linux" data-en="Linux Systems">أنظمة Linux</a>
+<a href="#tools" data-ar="الأدوات" data-en="Tools">الأدوات</a>
+<a href="#programming" data-ar="البرمجة" data-en="Programming">البرمجة</a>
+<a href="#pricing" data-ar="الأسعار" data-en="Pricing">الأسعار</a>
+</div>
+<button class="lang" onclick="toggleLanguage()">EN / AR</button>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+<div>
+<span class="tag" data-ar="أكاديمية البرمجة والأمن السيبراني" data-en="PROGRAMMING & CYBERSECURITY ACADEMY">أكاديمية البرمجة والأمن السيبراني</span>
+<h1 data-ar="اكتشف عالم <span>Linux</span> واصنع مستقبلك" data-en="Explore <span>Linux</span> and Build Your Future">اكتشف عالم <span>Linux</span> واصنع مستقبلك</h1>
+<p data-ar="تعلّم Linux والبرمجة والأمن الرقمي من الصفر، وطبّق معرفتك في مشاريع تعليمية آمنة." data-en="Learn Linux, programming and digital security from scratch through safe practical projects.">تعلّم Linux والبرمجة والأمن الرقمي من الصفر، وطبّق معرفتك في مشاريع تعليمية آمنة.</p>
+<div class="actions">
+<a class="btn primary" href="#systems" data-ar="اكتشف الأنظمة" data-en="Explore Systems">اكتشف الأنظمة</a>
+<a class="btn secondary" href="#programming" data-ar="مسار البرمجة" data-en="Programming Path">مسار البرمجة</a>
+</div>
+</div>
+
+<div class="terminal">
+<div class="term-top">
+<i class="dot"></i><i class="dot"></i><i class="dot"></i>
+<span class="terminal-title">MOHAMEDDZ // LINUX ACADEMY</span>
+</div>
+<div class="kali-art">
+<img class="kali-dragon"
+src="https://www.kali.org/images/kali-dragon-icon.svg"
+alt="Kali Linux Dragon"
+onerror="this.style.display='none'">
+<div class="kali-name">LINUX ACADEMY</div>
+<div class="kali-status">SYSTEM ONLINE • LEARNING MODE</div>
+</div>
+<div class="term-body">
+<p><span class="blue">student@MohamedDz</span>:~# initialize</p>
+<p class="blue">[✓] Linux lessons ready</p>
+<p class="blue">[✓] Programming modules loaded</p>
+<p class="blue">[✓] Defensive security lessons</p>
+<p class="blue">[✓] Academy system online</p>
+<p class="dim">--------------------------------</p>
+<p><span class="blue">student@MohamedDz</span>:~# <span class="cursor">_</span></p>
+</div>
+</div>
+</section>
+
+<div class="stats">
+<div class="stat"><strong>05</strong><span data-ar="مسارات تعليمية" data-en="Learning paths">مسارات تعليمية</span></div>
+<div class="stat"><strong>20+</strong><span data-ar="موضوعاً تعليمياً" data-en="Learning topics">موضوعاً تعليمياً</span></div>
+<div class="stat"><strong>100%</strong><span data-ar="تعلّم تدريجي" data-en="Step-by-step learning">تعلّم تدريجي</span></div>
+<div class="stat"><strong>24/7</strong><span data-ar="محتوى متاح" data-en="Available content">محتوى متاح</span></div>
+</div>
+
+<!-- LINUX SYSTEMS: TWO SEPARATE COURSES -->
+<section class="section" id="systems">
+<div class="section-head">
+<span class="eyebrow">LINUX SYSTEM ACADEMIES</span>
+<h2 data-ar="أكاديميات أنظمة Linux" data-en="Linux System Academies">أكاديميات أنظمة Linux</h2>
+<p data-ar="دورتان منفصلتان، لكل نظام منهج وصورة وسعر خاص." data-en="Two separate courses, each with its own curriculum, logo and price.">دورتان منفصلتان، لكل نظام منهج وصورة وسعر خاص.</p>
+</div>
+
+<div class="os-grid">
+<article class="os-card">
+<div class="os-image">
+<img src="https://www.kali.org/images/kali-dragon-icon.svg"
+alt="Kali Linux Dragon Logo">
+</div>
+<div>
+<span class="tag">KALI LINUX ACADEMY</span>
+<h3 class="os-name">Kali Linux</h3>
+<p class="os-description" data-ar="مسار مستقل لتعلّم نظام Kali Linux، والتعرّف على بيئة Linux والطرفية وإدارة النظام ومفاهيم الأمن الدفاعي داخل مختبر تدريبي آمن." data-en="A dedicated Kali Linux learning path covering Linux, terminal, system administration and defensive security concepts in a safe lab.">مسار مستقل لتعلّم نظام Kali Linux، والتعرّف على بيئة Linux والطرفية وإدارة النظام ومفاهيم الأمن الدفاعي داخل مختبر تدريبي آمن.</p>
+</div>
+<div class="os-price">$550</div>
+<ul class="os-list">
+<li data-ar="التعرّف على Kali Linux وواجهته" data-en="Kali Linux interface and environment">التعرّف على Kali Linux وواجهته</li>
+<li data-ar="أساسيات الطرفية وأوامر Linux" data-en="Terminal and Linux command basics">أساسيات الطرفية وأوامر Linux</li>
+<li data-ar="إدارة الملفات والمستخدمين والصلاحيات" data-en="Files, users and permissions">إدارة الملفات والمستخدمين والصلاحيات</li>
+<li data-ar="مفاهيم الشبكات والحماية" data-en="Networking and security concepts">مفاهيم الشبكات والحماية</li>
+<li data-ar="تطبيقات ومختبرات تعليمية آمنة" data-en="Safe practical labs and exercises">تطبيقات ومختبرات تعليمية آمنة</li>
+</ul>
+<a class="btn primary" href="https://t.me/MohamedDzLa">
+<svg class="telegram-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 3.2 18.6 20c-.24 1.19-.87 1.48-1.77.92l-4.9-3.61-2.36 2.27c-.26.26-.48.48-.98.48l.35-4.99 9.08-8.2c.4-.35-.09-.55-.62-.2L6.18 13.8l-4.8-1.5c-1.04-.33-1.06-1.04.22-1.55L20.4 3.17c.86-.32 1.61.21 1.4.03Z"/></svg>
+<span data-ar="اطلب دورة Kali — 550$" data-en="Order Kali Course — $550">اطلب دورة Kali — 550$</span>
+</a>
+</article>
+
+<article class="os-card">
+<div class="os-image">
+<img
+src="https://commons.wikimedia.org/wiki/Special:FilePath/Parrot%20OS%20logo%2C%202023.svg"
+alt="Parrot OS Official Logo"
+onerror="this.onerror=null;this.src='https://gitlab.com/parrotsec/graphics/-/raw/master/logo/parrotsec-logo.svg'">
+</div>
+<div>
+<span class="tag">PARROT OS ACADEMY</span>
+<h3 class="os-name">Parrot OS</h3>
+<p class="os-description" data-ar="مسار مستقل لتعلّم Parrot OS، والتعرّف على بيئة النظام وأدواته وإعداداته ومبادئ الخصوصية والحماية الرقمية." data-en="A dedicated Parrot OS learning path covering its environment, tools, configuration, privacy and digital protection.">مسار مستقل لتعلّم Parrot OS، والتعرّف على بيئة النظام وأدواته وإعداداته ومبادئ الخصوصية والحماية الرقمية.</p>
+</div>
+<div class="os-price">$450</div>
+<ul class="os-list">
+<li data-ar="التعرّف على Parrot OS وإصداراته" data-en="Parrot OS and its editions">التعرّف على Parrot OS وإصداراته</li>
+<li data-ar="إعداد النظام والتعامل مع الطرفية" data-en="System setup and terminal">إعداد النظام والتعامل مع الطرفية</li>
+<li data-ar="إدارة الحزم والتحديثات" data-en="Package and update management">إدارة الحزم والتحديثات</li>
+<li data-ar="الخصوصية وأساسيات الحماية" data-en="Privacy and protection basics">الخصوصية وأساسيات الحماية</li>
+<li data-ar="تطبيقات ومختبرات تعليمية آمنة" data-en="Safe practical labs and exercises">تطبيقات ومختبرات تعليمية آمنة</li>
+</ul>
+<a class="btn primary" href="https://t.me/MohamedDzLa">
+<svg class="telegram-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 3.2 18.6 20c-.24 1.19-.87 1.48-1.77.92l-4.9-3.61-2.36 2.27c-.26.26-.48.48-.98.48l.35-4.99 9.08-8.2c.4-.35-.09-.55-.62-.2L6.18 13.8l-4.8-1.5c-1.04-.33-1.06-1.04.22-1.55L20.4 3.17c.86-.32 1.61.21 1.4.03Z"/></svg>
+<span data-ar="اطلب دورة Parrot — 450$" data-en="Order Parrot Course — $450">اطلب دورة Parrot — 450$</span>
+</a>
+</article>
+</div>
+<div class="notice" data-ar="ملاحظة: Kali Linux وParrot OS نظامان منفصلان. أسعار الدورات هنا أسعار تعليمية مقترحة وليست أسعاراً رسمية للأنظمة؛ الأنظمة نفسها مفتوحة المصدر." data-en="Note: Kali Linux and Parrot OS are separate systems. Course prices are set by the academy, not official system prices; both systems are open source.">ملاحظة: Kali Linux وParrot OS نظامان منفصلان. أسعار الدورات هنا أسعار تعليمية مقترحة وليست أسعاراً رسمية للأنظمة؛ الأنظمة نفسها مفتوحة المصدر.</div>
+</section>
+
+<section class="section" id="courses">
+<div class="section-head">
+<span class="eyebrow">LEARNING PATHS</span>
+<h2 data-ar="المسارات التعليمية" data-en="Learning Paths">المسارات التعليمية</h2>
+<p data-ar="ابدأ من الأساسيات وتدرّج حتى بناء مشاريعك الخاصة." data-en="Start with the basics and progress toward building your own projects.">ابدأ من الأساسيات وتدرّج حتى بناء مشاريعك الخاصة.</p>
+</div>
+<div class="grid">
+<article class="card"><div class="card-icon">🐧</div><h3>Linux Essentials</h3><p data-ar="تعلم الطرفية والملفات والصلاحيات وإدارة النظام." data-en="Learn terminal commands, files, permissions and system administration.">تعلم الطرفية والملفات والصلاحيات وإدارة النظام.</p><span class="chip">Linux</span><span class="chip">Terminal</span></article>
+<article class="card"><div class="card-icon">🛡️</div><h3>Cybersecurity Basics</h3><p data-ar="مبادئ الحماية والخصوصية وكلمات المرور والتعرّف على التهديدات." data-en="Learn protection, privacy, passwords and digital threats.">مبادئ الحماية والخصوصية وكلمات المرور والتعرّف على التهديدات.</p><span class="chip">Security</span></article>
+<article class="card"><div class="card-icon">🌐</div><h3>Web Development</h3><p data-ar="تعلم بناء صفحات الويب وتصميم واجهات متجاوبة." data-en="Learn to build websites and responsive interfaces.">تعلم بناء صفحات الويب وتصميم واجهات متجاوبة.</p><span class="chip">HTML</span><span class="chip">CSS</span></article>
+<article class="card"><div class="card-icon">🐍</div><h3>Python Programming</h3><p data-ar="تعلم المتغيرات والشروط والحلقات والدوال." data-en="Learn variables, conditions, loops and functions.">تعلم المتغيرات والشروط والحلقات والدوال.</p><span class="chip">Python</span></article>
+<article class="card"><div class="card-icon">🔎</div><h3>Digital Safety</h3><p data-ar="اكتشاف الروابط المشبوهة وحماية الحسابات والأجهزة." data-en="Identify suspicious links and protect accounts and devices.">اكتشاف الروابط المشبوهة وحماية الحسابات والأجهزة.</p><span class="chip">Protection</span></article>
+<article class="card"><div class="card-icon">⚙️</div><h3>Practical Projects</h3><p data-ar="تطبيق ما تعلمته عبر مشاريع شخصية ومختبرات آمنة." data-en="Apply your knowledge through personal projects and safe labs.">تطبيق ما تعلمته عبر مشاريع شخصية ومختبرات آمنة.</p><span class="chip">Projects</span></article>
+</div>
+</section>
+
+<section class="section" id="tools">
+<div class="section-head">
+<span class="eyebrow">DEFENSIVE TOOLBOX</span>
+<h2 data-ar="دروس الأدوات التقنية" data-en="Technology Tool Lessons">دروس الأدوات التقنية</h2>
+<p data-ar="تعلم أدوات الحماية والتحليل في أنظمة تملكها أو لديك إذن باختبارها." data-en="Learn protection and analysis tools on systems you own or are authorized to test.">تعلم أدوات الحماية والتحليل في أنظمة تملكها أو لديك إذن باختبارها.</p>
+</div>
+<div class="grid">
+<article class="tool"><div class="card-icon">📡</div><h3>Wireshark</h3><p data-ar="فهم حركة الشبكة وتحليل الاتصالات." data-en="Understand and analyze network traffic.">فهم حركة الشبكة وتحليل الاتصالات.</p><div class="tool-price"><small>سعر الدرس</small><strong>$200</strong></div><a class="tool-order" href="https://t.me/MohamedDzLa">Telegram ↗</a></article>
+<article class="tool"><div class="card-icon">🧭</div><h3>Nmap</h3><p data-ar="جرد الأجهزة والخدمات داخل مختبرك الخاص." data-en="Discover devices and services in your own lab.">جرد الأجهزة والخدمات داخل مختبرك الخاص.</p><div class="tool-price"><small>سعر الدرس</small><strong>$220</strong></div><a class="tool-order" href="https://t.me/MohamedDzLa">Telegram ↗</a></article>
+<article class="tool"><div class="card-icon">🔐</div><h3>Lynis</h3><p data-ar="مراجعة إعدادات أمان نظام Linux." data-en="Review Linux system security settings.">مراجعة إعدادات أمان نظام Linux.</p><div class="tool-price"><small>سعر الدرس</small><strong>$240</strong></div><a class="tool-order" href="https://t.me/MohamedDzLa">Telegram ↗</a></article>
+<article class="tool"><div class="card-icon">🧹</div><h3>ClamAV</h3><p data-ar="فحص الملفات ومبادئ الحماية من البرمجيات الضارة." data-en="File scanning and malware protection basics.">فحص الملفات ومبادئ الحماية من البرمجيات الضارة.</p><div class="tool-price"><small>سعر الدرس</small><strong>$260</strong></div><a class="tool-order" href="https://t.me/MohamedDzLa">Telegram ↗</a></article>
+<article class="tool"><div class="card-icon">🧱</div><h3>UFW Firewall</h3><p data-ar="قواعد جدار الحماية وإدارة الاتصالات." data-en="Firewall rules and connection management.">قواعد جدار الحماية وإدارة الاتصالات.</p><div class="tool-price"><small>سعر الدرس</small><strong>$280</strong></div><a class="tool-order" href="https://t.me/MohamedDzLa">Telegram ↗</a></article>
+<article class="tool"><div class="card-icon">🚦</div><h3>Fail2ban</h3><p data-ar="الحماية من محاولات تسجيل الدخول المتكررة." data-en="Protection against repeated login attempts.">الحماية من محاولات تسجيل الدخول المتكررة.</p><div class="tool-price"><small>سعر الدرس</small><strong>$300</strong></div><a class="tool-order" href="https://t.me/MohamedDzLa">Telegram ↗</a></article>
+<article class="tool"><div class="card-icon">🛡️</div><h3>Greenbone / OpenVAS</h3><p data-ar="فهم تقارير تقييم الثغرات ومعالجة المشكلات." data-en="Understand vulnerability reports and remediation.">فهم تقارير تقييم الثغرات ومعالجة المشكلات.</p><div class="tool-price"><small>سعر الدرس</small><strong>$330</strong></div><a class="tool-order" href="https://t.me/MohamedDzLa">Telegram ↗</a></article>
+<article class="tool"><div class="card-icon">🌍</div><h3>OWASP ZAP</h3><p data-ar="مراجعة أمان تطبيقات الويب في بيئة تدريبية." data-en="Review web application security in a training environment.">مراجعة أمان تطبيقات الويب في بيئة تدريبية.</p><div class="tool-price"><small>سعر الدرس</small><strong>$350</strong></div><a class="tool-order" href="https://t.me/MohamedDzLa">Telegram ↗</a></article>
+<article class="tool"><div class="card-icon">📋</div><h3>Sysmon</h3><p data-ar="مراقبة أحداث النظام وفهم السجلات الأمنية." data-en="Monitor system events and understand security logs.">مراقبة أحداث النظام وفهم السجلات الأمنية.</p><div class="tool-price"><small>سعر الدرس</small><strong>$390</strong></div><a class="tool-order" href="https://t.me/MohamedDzLa">Telegram ↗</a></article>
+<article class="tool"><div class="card-icon">📜</div><h3>journalctl</h3><p data-ar="قراءة سجلات Linux وفهم أخطاء النظام." data-en="Read Linux logs and understand system errors.">قراءة سجلات Linux وفهم أخطاء النظام.</p><div class="tool-price"><small>سعر الدرس</small><strong>$410</strong></div><a class="tool-order" href="https://t.me/MohamedDzLa">Telegram ↗</a></article>
+<article class="tool"><div class="card-icon">🔑</div><h3>GPG</h3><p data-ar="أساسيات التشفير والتحقق من سلامة الملفات." data-en="Encryption and file integrity verification basics.">أساسيات التشفير والتحقق من سلامة الملفات.</p><div class="tool-price"><small>سعر الدرس</small><strong>$430</strong></div><a class="tool-order" href="https://t.me/MohamedDzLa">Telegram ↗</a></article>
+</div>
+</section>
+
+<section class="section" id="programming">
+<div class="section-head">
+<span class="eyebrow">PROGRAMMING MASTERCLASS</span>
+<h2 data-ar="أكاديمية البرمجة الشاملة" data-en="Complete Programming Academy">أكاديمية البرمجة الشاملة</h2>
+<p data-ar="من الصفر إلى بناء مشاريع برمجية متكاملة." data-en="From beginner level to building complete software projects.">من الصفر إلى بناء مشاريع برمجية متكاملة.</p>
+</div>
+<div class="programming">
+<div class="program-head">
+<div>
+<span class="tag">FULL PROGRAMMING COURSE</span>
+<h2 data-ar="تعلم البرمجة من الصفر" data-en="Learn Programming From Zero">تعلم البرمجة من الصفر</h2>
+<p style="color:var(--muted)" data-ar="منهج تدريجي ومشاريع تطبيقية." data-en="A progressive curriculum with practical projects.">منهج تدريجي ومشاريع تطبيقية.</p>
+</div>
+<div class="program-price">$450<small data-ar="سعر البرنامج الكامل" data-en="Complete course price">سعر البرنامج الكامل</small></div>
+</div>
+<div class="roadmap">
+<div class="course-step"><span class="number">01</span><div><h3>Computer & Logic</h3><p data-ar="مبادئ الحاسوب والخوارزميات وحل المشكلات." data-en="Computer basics, algorithms and problem solving.">مبادئ الحاسوب والخوارزميات وحل المشكلات.</p></div></div>
+<div class="course-step"><span class="number">02</span><div><h3>HTML5</h3><p data-ar="بناء صفحات الويب والنماذج والروابط." data-en="Build web pages, forms and links.">بناء صفحات الويب والنماذج والروابط.</p></div></div>
+<div class="course-step"><span class="number">03</span><div><h3>CSS3</h3><p data-ar="التصميم والألوان وFlexbox وGrid والتجاوب." data-en="Design, colors, Flexbox, Grid and responsive layouts.">التصميم والألوان وFlexbox وGrid والتجاوب.</p></div></div>
+<div class="course-step"><span class="number">04</span><div><h3>JavaScript</h3><p data-ar="المتغيرات والدوال والأحداث وDOM." data-en="Variables, functions, events and DOM.">المتغيرات والدوال والأحداث وDOM.</p></div></div>
+<div class="course-step"><span class="number">05</span><div><h3>Python Basics</h3><p data-ar="المتغيرات والشروط والحلقات والقوائم." data-en="Variables, conditions, loops and lists.">المتغيرات والشروط والحلقات والقوائم.</p></div></div>
+<div class="course-step"><span class="number">06</span><div><h3>Python Advanced</h3><p data-ar="الملفات والوحدات ومعالجة الأخطاء والبرمجة الكائنية." data-en="Files, modules, error handling and OOP.">الملفات والوحدات ومعالجة الأخطاء والبرمجة الكائنية.</p></div></div>
+<div class="course-step"><span class="number">07</span><div><h3>Databases & SQL</h3><p data-ar="قواعد البيانات وتنظيم المعلومات والاستعلامات." data-en="Databases, data organization and queries.">قواعد البيانات وتنظيم المعلومات والاستعلامات.</p></div></div>
+<div class="course-step"><span class="number">08</span><div><h3>Git & GitHub</h3><p data-ar="إدارة المشاريع وحفظ الإصدارات ونشر المواقع." data-en="Project management, version control and publishing.">إدارة المشاريع وحفظ الإصدارات ونشر المواقع.</p></div></div>
+<div class="course-step"><span class="number">09</span><div><h3>APIs & Web Apps</h3><p data-ar="فهم واجهات API وبناء تطبيقات ويب بسيطة." data-en="Understand APIs and build simple web apps.">فهم واجهات API وبناء تطبيقات ويب بسيطة.</p></div></div>
+<div class="course-step"><span class="number">10</span><div><h3>Final Projects</h3><p data-ar="إنشاء موقع وبرنامج Python ومشروع قاعدة بيانات." data-en="Build a website, Python program and database project.">إنشاء موقع وبرنامج Python ومشروع قاعدة بيانات.</p></div></div>
+</div>
+<div class="notice" data-ar="يشمل المسار تمارين ومشاريع تدريبية ومراجعة للمفاهيم. يتم الاتفاق على مدة الدراسة والمتابعة قبل التسجيل." data-en="Includes exercises, practice projects and concept reviews. Study duration and support should be agreed before enrollment.">يشمل المسار تمارين ومشاريع تدريبية ومراجعة للمفاهيم. يتم الاتفاق على مدة الدراسة والمتابعة قبل التسجيل.</div>
+<div style="text-align:center;margin-top:24px">
+<a class="btn primary" href="https://t.me/MohamedDzLa">
+<svg class="telegram-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M21.8 3.2 18.6 20c-.24 1.19-.87 1.48-1.77.92l-4.9-3.61-2.36 2.27c-.26.26-.48.48-.98.48l.35-4.99 9.08-8.2c.4-.35-.09-.55-.62-.2L6.18 13.8l-4.8-1.5c-1.04-.33-1.06-1.04.22-1.55L20.4 3.17c.86-.32 1.61.21 1.4.03Z"/></svg>
+<span data-ar="اطلب برنامج البرمجة الكامل — 450$" data-en="Order Programming Course — $450">اطلب برنامج البرمجة الكامل — 450$</span>
+</a>
+</div>
+</div>
+</section>
+
+<section class="section" id="pricing">
+<div class="section-head">
+<span class="eyebrow">LEARNING PLANS</span>
+<h2 data-ar="باقات التعلّم" data-en="Learning Plans">باقات التعلّم</h2>
+<p data-ar="اختر المسار الذي يناسب هدفك." data-en="Choose the path that matches your goals.">اختر المسار الذي يناسب هدفك.</p>
+</div>
+<div class="grid">
+<article class="price-card">
+<h3 data-ar="الباقة الأساسية" data-en="Starter Plan">الباقة الأساسية</h3>
+<div class="amount">$350</div>
+<ul>
+<li data-ar="أساسيات Linux" data-en="Linux fundamentals">أساسيات Linux</li>
+<li data-ar="مبادئ الأمن الرقمي" data-en="Digital security basics">مبادئ الأمن الرقمي</li>
+<li data-ar="تمارين تعليمية" data-en="Learning exercises">تمارين تعليمية</li>
+</ul>
+<a class="btn secondary" href="https://t.me/MohamedDzLa">Telegram ↗</a>
+</article>
+<article class="price-card featured">
+<span class="tag">POPULAR</span>
+<h3 data-ar="باقة المطوّر" data-en="Developer Plan">باقة المطوّر</h3>
+<div class="amount">$450</div>
+<ul>
+<li data-ar="مسار البرمجة الكامل" data-en="Complete programming path">مسار البرمجة الكامل</li>
+<li>HTML / CSS / JavaScript</li>
+<li>Python & Databases</li>
+<li data-ar="مشاريع تطبيقية" data-en="Practical projects">مشاريع تطبيقية</li>
+</ul>
+<a class="btn primary" href="https://t.me/MohamedDzLa">Telegram ↗</a>
+</article>
+<article class="price-card">
+<h3 data-ar="باقة Linux" data-en="Linux Plan">باقة Linux</h3>
+<div class="amount">$450+</div>
+<ul>
+<li>Kali Linux — $550</li>
+<li>Parrot OS — $450</li>
+<li data-ar="دروس مستقلة لكل نظام" data-en="Separate lessons for each system">دروس مستقلة لكل نظام</li>
+</ul>
+<a class="btn secondary" href="#systems" data-ar="عرض الدورات" data-en="View courses">عرض الدورات</a>
+</article>
+</div>
+</section>
+
+<section class="section">
+<div class="section-head"><span class="eyebrow">FAQ</span><h2 data-ar="أسئلة شائعة" data-en="Frequently Asked Questions">أسئلة شائعة</h2></div>
+<div class="faq">
+<details><summary data-ar="هل أحتاج خبرة سابقة؟" data-en="Do I need prior experience?">هل أحتاج خبرة سابقة؟</summary><p data-ar="لا، مسار البرمجة يبدأ من الأساسيات." data-en="No, the programming path starts with fundamentals.">لا، مسار البرمجة يبدأ من الأساسيات.</p></details>
+<details><summary data-ar="هل يمكنني التعلّم من الهاتف؟" data-en="Can I learn on my phone?">هل يمكنني التعلّم من الهاتف؟</summary><p data-ar="يمكن دراسة كثير من المفاهيم من الهاتف، والحاسوب مفيد للمشاريع الأكبر." data-en="Many concepts can be studied on a phone; a computer helps with larger projects.">يمكن دراسة كثير من المفاهيم من الهاتف، والحاسوب مفيد للمشاريع الأكبر.</p></details>
+<details><summary data-ar="هل الدروس قانونية؟" data-en="Are the lessons legal?">هل الدروس قانونية؟</summary><p data-ar="تركز الدروس على البرمجة والحماية والتجارب في أنظمة تملكها أو لديك تصريح لاختبارها." data-en="Lessons focus on programming, defense and testing systems you own or are authorized to assess.">تركز الدروس على البرمجة والحماية والتجارب في أنظمة تملكها أو لديك تصريح لاختبارها.</p></details>
+<details><summary data-ar="هل Kali وParrot دورة واحدة؟" data-en="Are Kali and Parrot one course?">هل Kali وParrot دورة واحدة؟</summary><p data-ar="لا، لكل نظام دورة مستقلة ومحتوى وسعر خاص." data-en="No, each system has its own separate course, content and price.">لا، لكل نظام دورة مستقلة ومحتوى وسعر خاص.</p></details>
+</div>
+</section>
+
+<section class="section">
+<div class="cta">
+<h2 data-ar="ابدأ رحلتك التقنية اليوم" data-en="Start Your Tech Journey Today">ابدأ رحلتك التقنية اليوم</h2>
+<p data-ar="للاستفسار عن محتوى الدروس والأسعار والتسجيل، تواصل عبر تلجرام." data-en="For course details, pricing and enrollment, contact us on Telegram.">للاستفسار عن محتوى الدروس والأسعار والتسجيل، تواصل عبر تلجرام.</p>
+<a class="btn primary" href="https://t.me/MohamedDzLa">
+<svg class="telegram-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M21.8 3.2 18.6 20c-.24 1.19-.87 1.48-1.77.92l-4.9-3.61-2.36 2.27c-.26.26-.48.48-.98.48l.35-4.99 9.08-8.2c.4-.35-.09-.55-.62-.2L6.18 13.8l-4.8-1.5c-1.04-.33-1.06-1.04.22-1.55L20.4 3.17c.86-.32 1.61.21 1.4.03Z"/></svg>
+Telegram
+</a>
+</div>
+</section>
+</main>
+
+<footer>
+<strong>MohamedDz</strong> — Linux, Cybersecurity & Programming Academy
+<p>© 2026 MohamedDz. <span data-ar="جميع الحقوق محفوظة." data-en="All rights reserved.">جميع الحقوق محفوظة.</span></p>
+</footer>
+
+<script>
+let currentLang="ar";
+function toggleLanguage(){
+currentLang=currentLang==="ar"?"en":"ar";
+document.documentElement.lang=currentLang;
+document.documentElement.dir=currentLang==="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-ar][data-en]").forEach(el=>{
+el.innerHTML=el.getAttribute("data-"+currentLang);
+});
+}
+</script>
+</body>
+</html>
